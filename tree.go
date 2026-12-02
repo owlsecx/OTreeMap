@@ -48,6 +48,9 @@ func buildTree(cfg duConfig) (*node, []string, error) {
 	walkFn := func(p string, d os.DirEntry, err error) error {
 		if err != nil {
 			warns = append(warns, "access: "+p+": "+err.Error())
+			if p == cfg.root {
+				return err
+			}
 			if d != nil && d.IsDir() {
 				return filepath.SkipDir
 			}
