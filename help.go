@@ -101,7 +101,7 @@ var owlHelpMenu = []owlHelpItem{
 	{"12", "Age histogram: file counts/size by last-modified age."},
 	{"13", "Permissions & owners: summarise modes and owners under the tree."},
 	{"14", "Storage categories: group by kind (media, code, archives, …)."},
-	{"15", "Hot directories: the directories changed most recently."},
+	{"15", "Hot directories: the directories holding the most files, plus a count of empty directories."},
 	{"16", "Recommendations: graded findings summarising cleanup opportunities."},
 	{"17", "Self-test: build a temp tree and verify the aggregation engine."},
 }
