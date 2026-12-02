@@ -84,6 +84,9 @@ func lnApprox(x float64) float64 {
 
 func humanBytes(n int64) string {
 	const u = 1024
+	if n < 0 {
+		return "-" + humanBytes(-n)
+	}
 	if n < u {
 		return fmt.Sprintf("%d B", n)
 	}
