@@ -261,7 +261,10 @@ func main() {
 			fmt.Print(renderTreemap(root, tmW, tmH))
 			fmt.Println()
 		}
-		_ = emit(rep, format, output)
+		if err := emit(rep, format, output); err != nil {
+			errMsg(err.Error())
+			os.Exit(1)
+		}
 		return
 	default:
 		interactive()

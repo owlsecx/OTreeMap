@@ -58,7 +58,10 @@ func runDemo(format, output string) {
 	showFindingsTUI(rep)
 	fmt.Println()
 	if output != "" || format != "txt" {
-		_ = emit(rep, format, output)
+		if err := emit(rep, format, output); err != nil {
+			errMsg(err.Error())
+			return
+		}
 	}
 	okMsg("demo complete")
 }
