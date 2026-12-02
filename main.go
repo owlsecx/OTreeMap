@@ -219,7 +219,11 @@ func main() {
 			}
 		}
 		if pruneF {
-			for i, p := range pruneSuggestions(root, maxI64(cfg.minSize, 1024*1024)) {
+			pruneMin := cfg.minSize
+			if pruneMin <= 0 {
+				pruneMin = 1024 * 1024
+			}
+			for i, p := range pruneSuggestions(root, pruneMin) {
 				if i >= 20 {
 					break
 				}
