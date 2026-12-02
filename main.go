@@ -19,7 +19,7 @@ import (
 const (
 	APPNAME = "OTreeMap"
 	TAGLINE = "Disk Usage Treemap Analyzer"
-	VERSION = "2.0"
+	VERSION = "2.0.1"
 )
 
 // ---------------------------------------------------------------------------
