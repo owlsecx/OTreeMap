@@ -13,7 +13,7 @@ Treemap · Largest items · Extensions · Age · Prune · Snapshots · Growth</p
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OTreeMap/releases/tag/v2.0.1"><b>⬇️ Download v2.0.1</b></a> ·
+  <a href="https://github.com/owlsecx/OTreeMap/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -82,7 +82,7 @@ connection. That is OTreeMap.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OTreeMap` from the
-[v2.0.1 release](https://github.com/owlsecx/OTreeMap/releases/tag/v2.0.1):
+[v1.0 release](https://github.com/owlsecx/OTreeMap/releases/tag/v1.0):
 
 ```bash
 chmod +x OTreeMap
