@@ -206,8 +206,8 @@ func compressionEstimate(root *node) (int64, int64) {
 	var original, estimated int64
 	for _, f := range flatten(root, false, true) {
 		r, _, ok := compRatio(filepath.Ext(f.name))
-		if !ok {
-			r = 0.7 // generic unknown
+		if !ok || r > 0.8 {
+			continue // unknown or packed already: no promise
 		}
 		original += f.size
 		estimated += int64(float64(f.size) * r)

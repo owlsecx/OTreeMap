@@ -1,6 +1,8 @@
 package main
 
-import "strings"
+import (
+	"strings"
+)
 
 // ---------------------------------------------------------------------------
 // ASCII treemap (squarified layout into a character grid)

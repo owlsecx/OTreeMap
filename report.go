@@ -437,6 +437,8 @@ func renderReport(r *Report, format string) string {
 		return exportMD(r)
 	case "sarif":
 		return exportSARIF(r)
+	case "html":
+		return exportHTML(r)
 	default:
 		return exportTXT(r)
 	}

@@ -19,7 +19,7 @@ import (
 const (
 	APPNAME = "OTreeMap"
 	TAGLINE = "Disk Usage Treemap Analyzer"
-	VERSION = "1.0"
+	VERSION = "2.0.0"
 )
 
 // ---------------------------------------------------------------------------
@@ -60,7 +60,7 @@ func usage() {
 		"--baseline FILE    compare current tree to a saved snapshot",
 	})
 	printHelpSection("REPORTING", []string{
-		"--format FMT       txt|md|json|csv|sarif (default txt)",
+		"--format FMT       txt|md|json|csv|sarif|html (default: by the ending of --output)",
 		"--output FILE      write report to FILE",
 		"--no-color         disable ANSI colour",
 	})
@@ -129,7 +129,7 @@ func main() {
 	fs.StringVar(&baseF, "baseline", "", "")
 	fs.BoolVar(&hidden, "hidden", false, "")
 	fs.BoolVar(&follow, "follow-symlinks", false, "")
-	fs.StringVar(&format, "format", "txt", "")
+	fs.StringVar(&format, "format", "", "")
 	fs.StringVar(&output, "output", "", "")
 	fs.BoolVar(&nocolor, "no-color", false, "")
 	fs.BoolVar(&demo, "demo", false, "")
@@ -150,6 +150,12 @@ func main() {
 	}
 	if nocolor {
 		noColor = true
+	}
+	if f, err := chooseFormat(format, output); err != nil {
+		errMsg(err.Error())
+		os.Exit(2)
+	} else {
+		format = f
 	}
 	switch {
 	case showVer:
@@ -179,6 +185,10 @@ func main() {
 			}
 			okMsg("saved snapshot to " + snapF)
 			return
+		}
+		if root.size == 0 {
+			errMsg("nothing to measure: no readable file with content under " + path)
+			os.Exit(1)
 		}
 		rep := buildReport(root, cfg, warns)
 		if baseF != "" {
@@ -256,7 +266,7 @@ func main() {
 				rep.Notes = append(rep.Notes, "advice: "+rc)
 			}
 		}
-		if treemapF && (format == "txt" || format == "") && output == "" {
+		if treemapF && format == "txt" && output == "" {
 			banner()
 			fmt.Print(renderTreemap(root, tmW, tmH))
 			fmt.Println()
